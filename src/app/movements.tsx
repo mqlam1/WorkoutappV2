@@ -1,0 +1,57 @@
+import React, { useState } from "react";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { demoFor, demos } from "@/lib/moves";
+import { DemoPlayer } from "@/components/DemoPlayer";
+import { colors } from "@/theme";
+import { useRedesignFonts } from "@/redesign";
+
+export default function Movements() {
+  const { id } = useLocalSearchParams<{ id?: string }>();
+  const [current, select] = useState(demoFor(id) ?? demos[0]);
+  const [playing, play] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const fonts = useRedesignFonts();
+  return (
+    <ScrollView contentContainerStyle={styles.body}>
+      <View style={styles.row}>
+        <Text style={[fonts.display, styles.title]}>{current.name}</Text>
+        <Text style={styles.detail}>{Number((current.frames / 30).toFixed(2))} s / {current.loopLabel ?? "rep"}</Text>
+      </View>
+      <View style={styles.stage}>
+        <View style={{ width: "100%", maxWidth: current.aspect * 330 }}>
+          <DemoPlayer key={current.id} demo={current} playing={playing} speed={speed} />
+        </View>
+      </View>
+      <View style={styles.row}>
+        <Pressable accessibilityRole="button" style={styles.control} onPress={() => play(!playing)}>
+          <Text style={styles.action}>{playing ? "Pause" : "Play"}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" style={styles.control} onPress={() => setSpeed(speed === 1 ? 0.5 : 1)}>
+          <Text style={styles.action}>{speed === 1 ? "Half speed" : "Full speed"}</Text>
+        </Pressable>
+      </View>
+      <Text style={[styles.detail, { marginTop: 12 }]}>EXERCISES</Text>
+      {demos.map(demo => (
+        <Pressable key={demo.id} accessibilityRole="button" accessibilityState={{ selected: demo === current }}
+          style={[styles.item, demo === current && { borderColor: colors.primary }]}
+          onPress={() => { select(demo); play(true); }}>
+          <Image source={demo.still} resizeMode="contain" style={styles.thumb} />
+          <Text style={[fonts.strong, styles.label, demo === current && { color: colors.primary }]}>{demo.name}</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
+}
+const styles = StyleSheet.create({
+  body: { padding: 16, paddingBottom: 50, gap: 10, maxWidth: 760, width: "100%", alignSelf: "center" },
+  row: { flexDirection: "row", gap: 12, alignItems: "center", justifyContent: "space-between" },
+  title: { fontSize: 30, color: colors.text, flexShrink: 1 },
+  detail: { fontSize: 13, color: colors.textMuted, letterSpacing: 1 },
+  stage: { alignItems: "center", justifyContent: "center", backgroundColor: "#090b0f", overflow: "hidden", borderRadius: 16 },
+  control: { flex: 1, backgroundColor: colors.primaryMuted, alignItems: "center", padding: 14, borderRadius: 14 },
+  action: { color: colors.primary, fontWeight: "700" },
+  item: { flexDirection: "row", borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bgElevated, alignItems: "center", gap: 16, overflow: "hidden" },
+  label: { fontSize: 17, color: colors.text, flexShrink: 1 },
+  thumb: { width: 98, height: 62, backgroundColor: "#090b0f" },
+});

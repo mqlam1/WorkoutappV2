@@ -1,0 +1,80 @@
+export const demos = [
+  {
+    id: "push-up", name: "Push-Up", frames: 96, columns: 6, rows: 16, aspect: 3,
+    still: require("../../assets/moves/push-up-still.jpg"),
+    sheet: require("../../assets/moves/push-up.jpg"),
+    video: require("../../assets/moves/push-up.mp4"),
+  },
+  {
+    id: "squat", name: "Squat", frames: 84, columns: 10, rows: 9, aspect: 1,
+    still: require("../../assets/moves/squat-still.jpg"),
+    sheet: require("../../assets/moves/squat.jpg"),
+    video: require("../../assets/moves/squat.mp4"),
+  },
+  {
+    id: "forward-lunge", name: "Forward Lunge", frames: 96, columns: 12, rows: 8, aspect: 0.75,
+    still: require("../../assets/moves/forward-lunge-still.jpg"),
+    sheet: require("../../assets/moves/forward-lunge.jpg"),
+    video: require("../../assets/moves/forward-lunge.mp4"),
+  },
+  {
+    id: "jumping-jack", name: "Jumping Jack", frames: 31, columns: 6, rows: 6, aspect: 1,
+    still: require("../../assets/moves/jumping-jack-still.jpg"),
+    sheet: require("../../assets/moves/jumping-jack.jpg"),
+    video: require("../../assets/moves/jumping-jack.mp4"),
+  },
+  {
+    id: "burpee-1-pump", name: "Burpee (1 Pump)", frames: 99, columns: 10, rows: 10, aspect: 1,
+    still: require("../../assets/moves/burpee-1-pump-still.jpg"),
+    sheet: require("../../assets/moves/burpee-1-pump.jpg"),
+    video: require("../../assets/moves/burpee-1-pump.mp4"),
+  },
+  {
+    id: "burpee-1-pump-1-squat", name: "1 pump burpee w/ 1 squat", frames: 180, columns: 14, rows: 13, aspect: 1,
+    still: require("../../assets/moves/burpee-1-pump-1-squat-still.jpg"),
+    sheet: require("../../assets/moves/burpee-1-pump-1-squat.jpg"),
+    video: require("../../assets/moves/burpee-1-pump-1-squat.mp4"),
+  },
+  {
+    id: "bird-dog", name: "Bird Dog", frames: 298, columns: 17, rows: 18, aspect: 608 / 560, loopLabel: "2 reps",
+    still: require("../../assets/moves/bird-dog-still.jpg"),
+    sheet: require("../../assets/moves/bird-dog.jpg"),
+    video: require("../../assets/moves/bird-dog.mp4"),
+  },
+  {
+    id: "hip-switch", name: "90/90 Hip Switch", frames: 180, columns: 9, rows: 20, aspect: 7 / 3,
+    loopLabel: "both sides",
+    still: require("../../assets/moves/hip-switch-still.jpg"),
+    sheet: require("../../assets/moves/hip-switch.jpg"),
+    video: require("../../assets/moves/hip-switch.mp4"),
+  },
+  {
+    id: "sit-up", name: "Sit-Up", frames: 72, columns: 7, rows: 11, aspect: 1.6,
+    still: require("../../assets/moves/sit-up-still.jpg"),
+    sheet: require("../../assets/moves/sit-up.jpg"),
+    video: require("../../assets/moves/sit-up.mp4"),
+  },
+  {
+    id: "leg-raise", name: "Leg Raise", frames: 90, columns: 10, rows: 9, aspect: 1,
+    still: require("../../assets/moves/leg-raise-still.jpg"),
+    sheet: require("../../assets/moves/leg-raise.jpg"),
+    video: require("../../assets/moves/leg-raise.mp4"),
+  },
+  {
+    id: "chin-up", name: "Chin-Up", frames: 84, columns: 10, rows: 9, aspect: 1,
+    still: require("../../assets/moves/chin-up-still.jpg"),
+    sheet: require("../../assets/moves/chin-up.jpg"),
+    video: require("../../assets/moves/chin-up.mp4"),
+  },
+  {
+    id: "pull-up", name: "Pull-Up", frames: 60, columns: 8, rows: 8, aspect: 1,
+    still: require("../../assets/moves/pull-up-still.jpg"),
+    sheet: require("../../assets/moves/pull-up.jpg"),
+    video: require("../../assets/moves/pull-up.mp4"),
+  },
+];
+export type Demo = typeof demos[number];
+export function demoFor(id?: string) {
+  if (id === "burpee-pacer") id = "burpee-1-pump";
+  return demos.find(demo => demo.id === id);
+}

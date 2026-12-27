@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workout Animation"
+  short_description: "Animate exercise demos with the approved Tracker V2 athlete"
+  default_prompt: "Use $workout-animation to animate my exercise with the approved athlete and spotlight."
