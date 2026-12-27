@@ -14,7 +14,7 @@ const load = (name) => {
 };
 (async()=>{
  const db=load('storage'), {demos}=load('moves'), {BUILT_IN_EXERCISES:ex}=load('exercises');
- assert.equal(demos.length,12);
+ assert.equal(demos.length,13);
  for(const d of demos)assert.ok(ex.some(e=>e.id===d.id));
  assert.deepEqual(await db.getSessions(),[]);
  await db.saveSession({id:'v2',startedAt:1,entries:[{exerciseId:'bird-dog',sets:[{reps:8}]}]});
@@ -30,6 +30,7 @@ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const {demos,demoFor}=load('moves');
 assert.equal(demoFor('burpee-pacer'), demoFor('burpee-1-pump'));
 assert.equal(demoFor('burpee-1-pump-1-squat')?.name, '1 pump burpee w/ 1 squat');
+assert.equal(demoFor('burpee-2-pump')?.name, 'Burpee (2 Pump)');
 for (const id of ['sit-up','leg-raise','pull-up','chin-up']) assert.ok(demoFor(id));
 let selected;
 function renderModule(file) {

@@ -36,6 +36,12 @@ export const demos = [
     video: require("../../assets/moves/burpee-1-pump-1-squat.mp4"),
   },
   {
+    id: "burpee-2-pump", name: "Burpee (2 Pump)", frames: 123, columns: 12, rows: 11, aspect: 1,
+    still: require("../../assets/moves/burpee-2-pump-still.jpg"),
+    sheet: require("../../assets/moves/burpee-2-pump.jpg"),
+    video: require("../../assets/moves/burpee-2-pump.mp4"),
+  },
+  {
     id: "bird-dog", name: "Bird Dog", frames: 298, columns: 17, rows: 18, aspect: 608 / 560, loopLabel: "2 reps",
     still: require("../../assets/moves/bird-dog-still.jpg"),
     sheet: require("../../assets/moves/bird-dog.jpg"),
