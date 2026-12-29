@@ -14,7 +14,7 @@ const load = (name) => {
 };
 (async()=>{
  const db=load('storage'), {demos}=load('moves'), {BUILT_IN_EXERCISES:ex}=load('exercises');
- assert.equal(demos.length,13);
+ assert.equal(demos.length,24);
  for(const d of demos)assert.ok(ex.some(e=>e.id===d.id));
  assert.deepEqual(await db.getSessions(),[]);
  await db.saveSession({id:'v2',startedAt:1,entries:[{exerciseId:'bird-dog',sets:[{reps:8}]}]});
@@ -27,10 +27,12 @@ const load = (name) => {
 
 // Render each web demo with the router input and Metro asset handles stubbed.
 const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
-const {demos,demoFor}=load('moves');
+const {demos,demoFor,DEMO_SPEED}=load('moves');
 assert.equal(demoFor('burpee-pacer'), demoFor('burpee-1-pump'));
 assert.equal(demoFor('burpee-1-pump-1-squat')?.name, '1 pump burpee w/ 1 squat');
 assert.equal(demoFor('burpee-2-pump')?.name, 'Burpee (2 Pump)');
+assert.equal(demoFor('burpee-3-pump')?.name, '3 Pump Burpee');
+assert.equal(demoFor('burpee-navy-seal')?.name, 'Navy Seal Burpee');
 for (const id of ['sit-up','leg-raise','pull-up','chin-up']) assert.ok(demoFor(id));
 let selected;
 function renderModule(file) {
@@ -42,7 +44,7 @@ function renderModule(file) {
    case 'react-native':return require('react-native-web');
    case 'expo-router':return {useLocalSearchParams:()=>({id:selected})};
    case 'expo-asset':return {Asset:{fromModule:uri=>({uri})}};
-   case '@/lib/moves':return {demos,demoFor};
+   case '@/lib/moves':return {demos,demoFor,DEMO_SPEED};
    case '@/theme':return {colors:{}};
    case '@/redesign':return {useRedesignFonts:()=>({})};
    case '@/components/DemoPlayer':return renderModule('components/DemoPlayer.web');
@@ -60,7 +62,7 @@ for(const demo of demos){
 const hip = demoFor('hip-switch');
 assert.deepEqual([hip.frames,hip.columns,hip.rows,hip.aspect],[180,9,20,7/3]);
 selected=hip.id;
-assert.ok(renderToStaticMarkup(React.createElement(page)).includes('6 s / both sides'));
+assert.ok(renderToStaticMarkup(React.createElement(page)).includes(`${Number((180/(30*DEMO_SPEED)).toFixed(2))} s / both sides`));
 console.log('All', demos.length, 'web demo routes rendered.');
 
 // Simulate rotation with and without a sensor housing and home indicator.

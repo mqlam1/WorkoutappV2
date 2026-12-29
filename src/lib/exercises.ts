@@ -14,7 +14,8 @@ export const BUILT_IN_EXERCISES: Exercise[] = [
   { id: "shadow-boxing", name: "Shadow Boxing", category: "boxing", fields: ["duration", "rounds"] },
   { id: "jump-rope", name: "Jump Rope", category: "cardio", fields: ["duration", "rounds"] },
   { id: "chin-up", name: "Chin-Up", category: "bodyweight", fields: ["reps"] },
-  { id: "forward-lunge", name: "Forward Lunge", category: "bodyweight", fields: ["reps"] },
+  { id: "forward-lunge", name: "Forward Left Lunge", category: "bodyweight", fields: ["reps"] },
+  { id: "forward-right-lunge", name: "Forward Right Lunge", category: "bodyweight", fields: ["reps"] },
   { id: "diamond-push-up", name: "Diamond Push-Up", category: "bodyweight", fields: ["reps"] },
   { id: "horizontal-pull-up", name: "Bodyweight Curls", category: "bodyweight", fields: ["reps"] },
   { id: "leg-raise", name: "Leg Raise", category: "bodyweight", fields: ["reps"] },
@@ -24,6 +25,8 @@ export const BUILT_IN_EXERCISES: Exercise[] = [
   { id: "burpee-1-pump", name: "Burpee (1 Pump)", category: "bodyweight", fields: ["reps"] },
   { id: "burpee-1-pump-1-squat", name: "1 pump burpee w/ 1 squat", category: "bodyweight", fields: ["reps"] },
   { id: "burpee-2-pump", name: "Burpee (2 Pump)", category: "bodyweight", fields: ["reps"] },
+  { id: "burpee-3-pump", name: "3 Pump Burpee", category: "bodyweight", fields: ["reps"] },
+  { id: "burpee-navy-seal", name: "Navy Seal Burpee", category: "bodyweight", fields: ["reps"] },
   { id: "bench-dip", name: "Bench Dip", category: "bodyweight", fields: ["reps"] },
   { id: "dip", name: "Dips", category: "bodyweight", fields: ["reps"] },
 ];

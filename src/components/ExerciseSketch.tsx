@@ -3,7 +3,7 @@ import { Image, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import { exerciseSketch } from "@/lib/exerciseSketches";
 import { radius } from "@/theme";
 
-import { demoFor } from "@/lib/moves";
+import { DEMO_SPEED, demoFor } from "@/lib/moves";
 import { DemoPlayer } from "./DemoPlayer";
 
 interface Props {
@@ -27,7 +27,7 @@ export function ExerciseSketch({ exerciseId, size = 230, style, animate, playing
       {demo && animate ? (
         <View style={{ width: "100%", maxWidth: size * demo.aspect }}>
           <DemoPlayer key={exerciseId} demo={demo} playing={playing}
-            speed={pace ? demo.frames / (30 * pace) : 1}
+            speed={pace ? demo.frames / (30 * pace) : DEMO_SPEED}
             progress={pace && elapsed !== undefined ? (elapsed % pace) / pace : undefined} />
         </View>
       ) : <Image source={source} style={styles.image} resizeMode="contain" />}

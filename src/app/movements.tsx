@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { demoFor, demos } from "@/lib/moves";
+import { DEMO_SPEED, demoFor, demos } from "@/lib/moves";
 import { DemoPlayer } from "@/components/DemoPlayer";
 import { colors } from "@/theme";
 import { useRedesignFonts } from "@/redesign";
@@ -10,13 +10,13 @@ export default function Movements() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [current, select] = useState(demoFor(id) ?? demos[0]);
   const [playing, play] = useState(true);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(DEMO_SPEED);
   const fonts = useRedesignFonts();
   return (
     <ScrollView contentContainerStyle={styles.body}>
       <View style={styles.row}>
         <Text style={[fonts.display, styles.title]}>{current.name}</Text>
-        <Text style={styles.detail}>{Number((current.frames / 30).toFixed(2))} s / {current.loopLabel ?? "rep"}</Text>
+        <Text style={styles.detail}>{Number((current.frames / (30 * DEMO_SPEED)).toFixed(2))} s / {current.loopLabel ?? "rep"}</Text>
       </View>
       <View style={styles.stage}>
         <View style={{ width: "100%", maxWidth: current.aspect * 330 }}>
@@ -27,8 +27,8 @@ export default function Movements() {
         <Pressable accessibilityRole="button" style={styles.control} onPress={() => play(!playing)}>
           <Text style={styles.action}>{playing ? "Pause" : "Play"}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" style={styles.control} onPress={() => setSpeed(speed === 1 ? 0.5 : 1)}>
-          <Text style={styles.action}>{speed === 1 ? "Half speed" : "Full speed"}</Text>
+        <Pressable accessibilityRole="button" style={styles.control} onPress={() => setSpeed(speed === DEMO_SPEED ? DEMO_SPEED / 2 : DEMO_SPEED)}>
+          <Text style={styles.action}>{speed === DEMO_SPEED ? "Half speed" : "Full speed"}</Text>
         </Pressable>
       </View>
       <Text style={[styles.detail, { marginTop: 12 }]}>EXERCISES</Text>
