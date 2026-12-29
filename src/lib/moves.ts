@@ -97,7 +97,7 @@ export const demos = [
     video: require("../../assets/moves/hip-switch.mp4"),
   },
   {
-    id: "sit-up", name: "Sit-Up", frames: 72, columns: 7, rows: 11, aspect: 1.6,
+    id: "sit-up", name: "Sit-Up", frames: 120, columns: 10, rows: 12, aspect: 4 / 3,
     still: require("../../assets/moves/sit-up-still.jpg"),
     sheet: require("../../assets/moves/sit-up.jpg"),
     video: require("../../assets/moves/sit-up.mp4"),
