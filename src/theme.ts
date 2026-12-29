@@ -5,9 +5,9 @@ export const colors = {
   border: "#2A2F3A",
   text: "#F5F6F8",
   textMuted: "#9AA1AC",
-  primary: "#00E5A0",
-  primaryMuted: "#123C33",
-  success: "#3DD68C",
+  primary: "#F2F2F2",
+  primaryMuted: "#2A2A2A",
+  success: "#E6E6E6",
   warning: "#FFC24B",
   placeholder: "#6B7280",
 };

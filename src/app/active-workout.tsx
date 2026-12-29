@@ -118,10 +118,6 @@ export default function ActiveWorkoutScreen() {
           {timerStarted && <Text style={styles.elapsed}>⏱ {elapsed.formatted}</Text>}
         </View>
 
-        {!timerStarted && (
-          <Button title="Start Workout" onPress={beginTimer} />
-        )}
-
         <Card>
           <Pressable onPress={() => setShowRestTimer((v) => !v)}>
             <Text style={styles.restToggle}>{showRestTimer ? "Hide rest timer ▲" : "Rest timer ▼"}</Text>
@@ -199,7 +195,11 @@ export default function ActiveWorkoutScreen() {
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
         <Button title="Discard" variant="danger" onPress={handleDiscard} style={styles.footerBtn} />
-        <Button title="Finish Workout" onPress={handleFinish} style={styles.footerBtn} />
+        {timerStarted ? (
+          <Button title="Finish Workout" onPress={handleFinish} style={styles.footerBtn} />
+        ) : (
+          <Button title="Start Workout" onPress={beginTimer} style={styles.footerBtn} />
+        )}
       </View>
 
       <ExercisePicker

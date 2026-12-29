@@ -12,10 +12,10 @@ export const redesignColors = {
   inkDeep: "#090D11",
   line: "#2C383D",
   paper: "#F8E6CA", // matches the sketches' own paper
-  yellow: "#00E5A0",
+  yellow: "#F2F2F2",
   text: "#F5F7F8",
   textMuted: "#A7BAC8",
-  trackOnYellow: "#008F69",
+  trackOnYellow: "#A8A8A8",
   trackOnPaper: "#DCC6A3",
 };
 

@@ -55,7 +55,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 onPress={() => respond(true)}
                 accessibilityRole="button"
               >
-                <Text style={styles.btnText}>{options?.confirmLabel ?? "Confirm"}</Text>
+                <Text style={[styles.btnText, !options?.destructive && { color: colors.bg }]}>{options?.confirmLabel ?? "Confirm"}</Text>
               </Pressable>
             </View>
           </View>

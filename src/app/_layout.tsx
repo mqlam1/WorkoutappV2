@@ -58,6 +58,8 @@ export default function RootLayout() {
                   <Stack.Screen name="pacer" options={{ title: "Burpee Pacer", ...redesignHeader }} />
                   <Stack.Screen name="shadow-boxing" options={{ title: "Shadow Boxing", ...redesignHeader }} />
                   <Stack.Screen name="circuit-timer" options={{ headerShown: false, gestureEnabled: false }} />
+                  <Stack.Screen name="freestyle" options={{ title: "Freestyle", ...redesignHeader }} />
+                  <Stack.Screen name="freestyle-run" options={{ headerShown: false, gestureEnabled: false }} />
                   <Stack.Screen name="warmup-timer" options={{ headerShown: false, gestureEnabled: false }} />
                 </Stack>
               </WarmupProgressProvider>

@@ -109,5 +109,5 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: spacing.md,
   },
-  addBtnText: { color: colors.text, fontWeight: "700" },
+  addBtnText: { color: colors.bg, fontWeight: "700" },
 });

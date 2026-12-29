@@ -9,7 +9,7 @@ import { ExerciseSketch } from "@/components/ExerciseSketch";
 import { useSessions } from "@/hooks/useSessions";
 import { usePlans } from "@/hooks/usePlans";
 import { useActiveProgram } from "@/store/activeProgram";
-import { useActiveWorkout } from "@/store/activeWorkout";
+import { activeWorkoutRoute, useActiveWorkout } from "@/store/activeWorkout";
 import { useElapsed } from "@/hooks/useElapsed";
 import { currentStreakDays } from "@/lib/stats";
 import { dayDurationSec } from "@/lib/plans";
@@ -22,7 +22,7 @@ export default function HomeScreen() {
   const { sessions, refresh } = useSessions();
   const { plans, refresh: refreshPlans } = usePlans();
   const { program } = useActiveProgram();
-  const { session, circuit, startWorkout } = useActiveWorkout();
+  const { session, circuit, freestyle } = useActiveWorkout();
   const elapsed = useElapsed(session?.startedAt ?? null);
   const insets = useSafeAreaInsets();
   const fonts = useRedesignFonts();
@@ -40,22 +40,12 @@ export default function HomeScreen() {
   const nextDayIndex = program?.dayIndex ?? 0;
   const nextDay = activePlan ? activePlan.days[nextDayIndex] : undefined;
 
-  const beginSession = (
-    planItems: Parameters<typeof startWorkout>[0],
-    onComplete?: () => void,
-    dayCircuit?: NonNullable<typeof nextDay>["circuit"],
-    notes?: string
-  ) => {
-    startWorkout(planItems, onComplete, dayCircuit, notes);
-    router.push(dayCircuit ? "/circuit-timer" : "/active-workout");
-  };
-
-  const handleFreestyle = async () => {
+  const handleFreestyle = () => {
     if (session) {
-      router.push(circuit ? "/circuit-timer" : "/active-workout");
+      router.push(activeWorkoutRoute(circuit, freestyle));
       return;
     }
-    beginSession(undefined);
+    router.push("/freestyle");
   };
 
   // Program progress as rows of boxes, one per day, padded so the last row's
@@ -71,7 +61,7 @@ export default function HomeScreen() {
     icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
     onPress: () => void;
   }[] = [
-    { title: "Freestyle", detail: "Log any exercise and sets", icon: "pencil-outline", onPress: handleFreestyle },
+    { title: "Freestyle", detail: "EMOM, AMRAP, Tabata and more", icon: "pencil-outline", onPress: handleFreestyle },
     { title: "Burpee pacer", detail: "Hold a steady beep pace", icon: "metronome", onPress: () => router.push("/pacer") },
     {
       title: "Shadow boxing",
@@ -103,7 +93,7 @@ export default function HomeScreen() {
           <Text style={[styles.cardDetail, fonts.body]}>
             {session.entries.length} exercise{session.entries.length === 1 ? "" : "s"} · {elapsed.formatted} elapsed
           </Text>
-          {primaryButton("Resume workout", () => router.push(circuit ? "/circuit-timer" : "/active-workout"))}
+          {primaryButton("Resume workout", () => router.push(activeWorkoutRoute(circuit, freestyle)))}
         </View>
       ) : activePlan && nextDay ? (
         <View style={styles.card}>

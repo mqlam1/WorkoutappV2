@@ -3,12 +3,20 @@ import { CircuitProtocol, PlanItem, SetEntry, WorkoutEntry, WorkoutSession } fro
 import { makeId } from "@/lib/id";
 import { toDateKey } from "@/lib/format";
 import { saveSession } from "@/lib/storage";
+import type { FreestyleConfig } from "@/lib/formats";
 
 interface ActiveWorkoutContextValue {
   session: WorkoutSession | null;
   timerStarted: boolean;
   circuit: CircuitProtocol | null;
-  startWorkout: (planItems?: PlanItem[], onComplete?: () => void, circuit?: CircuitProtocol, notes?: string) => void;
+  freestyle: FreestyleConfig | null;
+  startWorkout: (
+    planItems?: PlanItem[],
+    onComplete?: () => void,
+    circuit?: CircuitProtocol,
+    notes?: string,
+    freestyle?: FreestyleConfig
+  ) => void;
   beginTimer: () => void;
   addExercise: (exerciseId: string) => void;
   addSet: (exerciseId: string, set: Omit<SetEntry, "id" | "completedAt">) => void;
@@ -29,13 +37,15 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
   const [session, setSession] = useState<WorkoutSession | null>(null);
   const [timerStarted, setTimerStarted] = useState(false);
   const [circuit, setCircuit] = useState<CircuitProtocol | null>(null);
+  const [freestyle, setFreestyle] = useState<FreestyleConfig | null>(null);
   const onCompleteRef = useRef<(() => void) | null>(null);
 
   const startWorkout = (
     planItems?: PlanItem[],
     onComplete?: () => void,
     circuitConfig?: CircuitProtocol,
-    notes?: string
+    notes?: string,
+    freestyleConfig?: FreestyleConfig
   ) => {
     const entries: WorkoutEntry[] = (planItems ?? []).map((item) => ({
       id: makeId(),
@@ -45,6 +55,7 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
     onCompleteRef.current = onComplete ?? null;
     setTimerStarted(false);
     setCircuit(circuitConfig ?? null);
+    setFreestyle(freestyleConfig ?? null);
     setSession({
       id: makeId(),
       date: toDateKey(),
@@ -138,6 +149,7 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
     onCompleteRef.current = null;
     setTimerStarted(false);
     setCircuit(null);
+    setFreestyle(null);
     setSession(null);
   }, [session]);
 
@@ -145,6 +157,7 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
     onCompleteRef.current = null;
     setTimerStarted(false);
     setCircuit(null);
+    setFreestyle(null);
     setSession(null);
   };
 
@@ -153,6 +166,7 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
       session,
       timerStarted,
       circuit,
+      freestyle,
       startWorkout,
       beginTimer,
       addExercise,
@@ -163,10 +177,16 @@ export function ActiveWorkoutProvider({ children }: { children: React.ReactNode 
       finishWorkout,
       cancelWorkout,
     }),
-    [session, timerStarted, circuit, finishWorkout]
+    [session, timerStarted, circuit, freestyle, finishWorkout]
   );
 
   return <ActiveWorkoutContext.Provider value={value}>{children}</ActiveWorkoutContext.Provider>;
+}
+
+// Which screen an in-progress workout lives on.
+export function activeWorkoutRoute(circuit: CircuitProtocol | null, freestyle: FreestyleConfig | null) {
+  if (freestyle) return "/freestyle-run" as const;
+  return circuit ? ("/circuit-timer" as const) : ("/active-workout" as const);
 }
 
 export function useActiveWorkout() {
