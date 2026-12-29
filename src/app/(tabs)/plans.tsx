@@ -6,6 +6,7 @@ import { usePlans } from "@/hooks/usePlans";
 import { useActiveProgram } from "@/store/activeProgram";
 import { redesignColors, useRedesignFonts } from "@/redesign";
 import { spacing } from "@/theme";
+import { LEVEL_LABEL } from "@/lib/plans";
 
 export default function PlansScreen() {
   const { plans, refresh: refreshPlans } = usePlans();
@@ -40,6 +41,7 @@ export default function PlansScreen() {
               {plan.quote ? <Text style={[styles.planQuote, fonts.quote]}>{`“${plan.quote}”`}</Text> : null}
               <Text style={[styles.planMeta, fonts.strong]}>
                 {plan.days.length} day{plan.days.length === 1 ? "" : "s"}
+                {plan.level ? ` · ${LEVEL_LABEL[plan.level]}` : ""}
               </Text>
             </View>
           </Pressable>

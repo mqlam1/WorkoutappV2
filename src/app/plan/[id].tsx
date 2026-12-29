@@ -7,6 +7,7 @@ import { useActiveProgram } from "@/store/activeProgram";
 import { useExerciseLibrary } from "@/store/exerciseLibrary";
 import { redesignButtons, redesignColors, useRedesignFonts } from "@/redesign";
 import { spacing } from "@/theme";
+import { LEVEL_LABEL } from "@/lib/plans";
 
 export default function PlanDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -48,6 +49,7 @@ export default function PlanDetailScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={[styles.title, fonts.display]}>{plan.name}</Text>
+      {plan.level ? <Text style={[styles.circuit, fonts.strong]}>{LEVEL_LABEL[plan.level]}</Text> : null}
       {plan.description ? <Text style={[styles.subtitle, fonts.body]}>{plan.description}</Text> : null}
       {/* A program's description usually spells out the timing already. */}
       {sharedCircuit && !plan.description && (

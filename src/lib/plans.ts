@@ -1,4 +1,10 @@
-import { CircuitProtocol, PlanDay, WorkoutPlan } from "@/types";
+import { CircuitProtocol, PlanDay, PlanLevel, WorkoutPlan } from "@/types";
+
+export const LEVEL_LABEL: Record<PlanLevel, string> = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
 
 const FOUNDATIONS_CIRCUIT: CircuitProtocol = { workSec: 45, restSec: 20, roundRestSec: 60, rounds: 4, warmupSec: 300 };
 
@@ -101,7 +107,8 @@ const FOUNDATIONS_DAYS: PlanDay[] = FOUNDATIONS_DAY_EXERCISES.map((exerciseIds, 
 export const BUILT_IN_PLANS: WorkoutPlan[] = [
   {
     id: "plan-bodyweight-basics",
-    name: "Foundations",
+    name: "4X4",
+    level: "intermediate",
     description:
       "45 sec of work (AMAP — do as many as you can) / 20 sec rest / 4 rounds / 60 sec rest between rounds.",
     quote:

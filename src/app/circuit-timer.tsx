@@ -81,7 +81,7 @@ export default function CircuitTimerScreen() {
   const entries = session?.entries ?? [];
 
   // Plan starts set session.notes to "<plan name> · <day name>" (e.g.
-  // "Foundations · Day 1"); pull just the day's own name out of it rather
+  // "4X4 · Day 1"); pull just the day's own name out of it rather
   // than trusting the active-program day index, since starting a day
   // straight from the plan list doesn't always update that index.
   const dayLabel = (() => {

@@ -59,6 +59,8 @@ export interface PlanDay {
   circuit?: CircuitProtocol;
 }
 
+export type PlanLevel = "beginner" | "intermediate" | "advanced";
+
 export interface WorkoutPlan {
   id: string;
   name: string;
@@ -66,6 +68,7 @@ export interface WorkoutPlan {
   // Short motivational line shown on the program's own page, under the
   // description — a program's "voice," distinct from its mechanics.
   quote?: string;
+  level?: PlanLevel;
   days: PlanDay[];
   builtIn?: boolean;
   updatedAt: number;
