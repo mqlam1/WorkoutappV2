@@ -71,31 +71,23 @@ export function dayDurationSec(day: PlanDay) {
   return warmupSec + (day.circuit ? circuitDurationSec(day.circuit, day.items.length) : 0);
 }
 
-// Each entry is one day's 4 exercises; the AMAP circuit (45s work / 20s rest,
-// 4 rounds, 60s between rounds) is identical across all 21 days.
-const FOUNDATIONS_DAY_EXERCISES: string[][] = [
-  ["push-up", "sit-up", "jumping-jack", "squat"], // Day 1
-  ["chin-up", "forward-lunge", "diamond-push-up", "shadow-boxing"], // Day 2
-  ["horizontal-pull-up", "leg-raise", "squat", "superman"], // Day 3
-  ["decline-push-up", "v-up-hold", "burpee-1-pump", "bench-dip"], // Day 4
-  ["sit-up", "shadow-boxing", "squat", "shadow-boxing"], // Day 5
-  ["sit-up", "pull-up", "dip", "shadow-boxing"], // Day 6
-  ["burpee-1-pump", "squat", "burpee-1-pump", "squat"], // Day 7
-  ["push-up", "sit-up", "jumping-jack", "squat"], // Day 8
-  ["chin-up", "forward-lunge", "diamond-push-up", "shadow-boxing"], // Day 9
-  ["horizontal-pull-up", "leg-raise", "squat", "superman"], // Day 10
-  ["decline-push-up", "v-up-hold", "burpee-1-pump", "bench-dip"], // Day 11
-  ["sit-up", "shadow-boxing", "squat", "shadow-boxing"], // Day 12
-  ["burpee-1-pump", "squat", "burpee-1-pump", "squat"], // Day 13
-  ["push-up", "sit-up", "jumping-jack", "squat"], // Day 14
-  ["chin-up", "forward-lunge", "diamond-push-up", "shadow-boxing"], // Day 15
-  ["horizontal-pull-up", "leg-raise", "squat", "superman"], // Day 16
-  ["decline-push-up", "v-up-hold", "burpee-1-pump", "bench-dip"], // Day 17
-  ["sit-up", "shadow-boxing", "squat", "shadow-boxing"], // Day 18
-  ["burpee-1-pump", "squat", "burpee-1-pump", "squat"], // Day 19
-  ["push-up", "sit-up", "jumping-jack", "squat"], // Day 20
-  ["chin-up", "forward-lunge", "diamond-push-up", "shadow-boxing"], // Day 21
+// The 7 workouts (A–G), each 4 exercises. The AMAP circuit (45s work / 20s
+// rest, 4 rounds, 60s between rounds) is identical across all of them.
+const FOUNDATIONS_WORKOUTS: string[][] = [
+  ["push-up", "sit-up", "jumping-jack", "squat"], // A
+  ["forward-lunge", "forward-right-lunge", "diamond-push-up", "chin-up"], // B
+  ["horizontal-pull-up", "leg-raise", "squat", "superman"], // C
+  ["decline-push-up", "v-up-hold", "burpee-1-pump", "bench-dip"], // D
+  ["burpee-1-pump", "sit-up", "pull-up", "squat"], // E
+  ["dip", "bird-dog", "leg-raise", "aussie-pull-up"], // F
+  ["burpee-1-pump", "squat", "burpee-1-pump", "squat"], // G
 ];
+
+// 21 days: the A–G rotation runs three times, one week each.
+const FOUNDATIONS_DAY_EXERCISES: string[][] = Array.from(
+  { length: 21 },
+  (_, i) => FOUNDATIONS_WORKOUTS[i % FOUNDATIONS_WORKOUTS.length],
+);
 
 const FOUNDATIONS_DAYS: PlanDay[] = FOUNDATIONS_DAY_EXERCISES.map((exerciseIds, i) => ({
   id: `bb-day-${i + 1}`,

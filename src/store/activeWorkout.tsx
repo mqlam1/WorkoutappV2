@@ -21,7 +21,7 @@ interface ActiveWorkoutContextValue {
   addExercise: (exerciseId: string) => void;
   addSet: (exerciseId: string, set: Omit<SetEntry, "id" | "completedAt">) => void;
   // Targets one specific entry by its own id rather than by exerciseId — for
-  // plans (like Foundations' Day 5/12/18) that repeat the same exercise
+  // plans (like 4X4's Day 7/14/21) that repeat the same exercise
   // twice in one day's circuit, addSet's exerciseId match would log every
   // set to BOTH of that exercise's entries at once.
   addSetToEntry: (entryId: string, set: Omit<SetEntry, "id" | "completedAt">) => void;

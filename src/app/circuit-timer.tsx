@@ -266,7 +266,7 @@ export default function CircuitTimerScreen() {
       startSegment(1, 0, "work");
     } else if (seg === "work") {
       const entry = entries[i];
-      // By entry id, not exerciseId — Foundations' Day 5/12/18 repeat the
+      // By entry id, not exerciseId — 4X4's Day 7/14/21 repeat the
       // same exercise twice in one day, so an exerciseId match would log
       // every set to both of that exercise's slots at once.
       if (entry) addSetToEntry(entry.id, { durationSec: workSec });
