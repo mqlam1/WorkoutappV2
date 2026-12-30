@@ -16,7 +16,10 @@ export default function Movements() {
   const [speed, setSpeed] = useState(DEMO_SPEED);
   const fonts = useRedesignFonts();
   return (
-    <ScrollView contentContainerStyle={styles.body}>
+    // The player is a sticky header: picking a demo far down the list keeps
+    // the chosen video in view instead of playing off-screen above.
+    <ScrollView contentContainerStyle={styles.body} stickyHeaderIndices={[0]}>
+      <View style={styles.header}>
       {only && <Stack.Screen options={{ title: "Watch" }} />}
       <View style={styles.row}>
         <Text style={[fonts.display, styles.title]}>{current.name}</Text>
@@ -35,6 +38,7 @@ export default function Movements() {
           <Text style={styles.action}>{speed === DEMO_SPEED ? "Half speed" : "Full speed"}</Text>
         </Pressable>
       </View>
+      </View>
       {!only && <Text style={[styles.detail, { marginTop: 12 }]}>EXERCISES</Text>}
       {!only && demos.map(demo => (
         <Pressable key={demo.id} accessibilityRole="button" accessibilityState={{ selected: demo === current }}
@@ -49,6 +53,7 @@ export default function Movements() {
 }
 const styles = StyleSheet.create({
   body: { padding: 16, paddingBottom: 50, gap: 10, maxWidth: 760, width: "100%", alignSelf: "center" },
+  header: { gap: 10, backgroundColor: colors.bg, paddingBottom: 10 },
   row: { flexDirection: "row", gap: 12, alignItems: "center", justifyContent: "space-between" },
   title: { fontSize: 30, color: colors.text, flexShrink: 1 },
   detail: { fontSize: 13, color: colors.textMuted, letterSpacing: 1 },
