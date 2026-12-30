@@ -139,7 +139,7 @@ export const demos = [
     video: require("../../assets/moves/bodyweight-curls.mp4"),
   },
   {
-    id: "pull-up", name: "Pull-Up", frames: 60, columns: 8, rows: 8, aspect: 1,
+    id: "pull-up", name: "Pull-Up", frames: 120, columns: 10, rows: 12, aspect: 1,
     still: require("../../assets/moves/pull-up-still.jpg"),
     sheet: require("../../assets/moves/pull-up.jpg"),
     video: require("../../assets/moves/pull-up.mp4"),
