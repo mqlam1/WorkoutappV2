@@ -1,19 +1,23 @@
 import React, { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { DEMO_SPEED, demoFor, demos } from "@/lib/moves";
 import { DemoPlayer } from "@/components/DemoPlayer";
 import { colors } from "@/theme";
 import { useRedesignFonts } from "@/redesign";
 
 export default function Movements() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // single=1 shows only the requested exercise (e.g. "Watch" on a program
+  // day), without the list of every other demo.
+  const { id, single } = useLocalSearchParams<{ id?: string; single?: string }>();
+  const only = single === "1" && !!demoFor(id);
   const [current, select] = useState(demoFor(id) ?? demos[0]);
   const [playing, play] = useState(true);
   const [speed, setSpeed] = useState(DEMO_SPEED);
   const fonts = useRedesignFonts();
   return (
     <ScrollView contentContainerStyle={styles.body}>
+      {only && <Stack.Screen options={{ title: "Watch" }} />}
       <View style={styles.row}>
         <Text style={[fonts.display, styles.title]}>{current.name}</Text>
         <Text style={styles.detail}>{Number((current.frames / (30 * DEMO_SPEED)).toFixed(2))} s / {current.loopLabel ?? "rep"}</Text>
@@ -31,8 +35,8 @@ export default function Movements() {
           <Text style={styles.action}>{speed === DEMO_SPEED ? "Half speed" : "Full speed"}</Text>
         </Pressable>
       </View>
-      <Text style={[styles.detail, { marginTop: 12 }]}>EXERCISES</Text>
-      {demos.map(demo => (
+      {!only && <Text style={[styles.detail, { marginTop: 12 }]}>EXERCISES</Text>}
+      {!only && demos.map(demo => (
         <Pressable key={demo.id} accessibilityRole="button" accessibilityState={{ selected: demo === current }}
           style={[styles.item, demo === current && { borderColor: colors.primary }]}
           onPress={() => { select(demo); play(true); }}>

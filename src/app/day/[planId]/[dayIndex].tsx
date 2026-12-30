@@ -111,7 +111,7 @@ export default function DayDetailScreen() {
               <View key={`${item.exerciseId}-${i}`} style={styles.tile}>
                 {demoFor(item.exerciseId) ? (
                   <Pressable accessibilityRole="button" accessibilityLabel={`Watch ${demoFor(item.exerciseId)?.name}`}
-                    onPress={() => router.push({ pathname: "/movements", params: { id: item.exerciseId } })}>
+                    onPress={() => router.push({ pathname: "/movements", params: { id: item.exerciseId, single: "1" } })}>
                     <ExerciseSketch exerciseId={item.exerciseId} style={styles.tileSketch} />
                     <Text style={[styles.watch, fonts.strong]}>▷ Watch</Text>
                   </Pressable>
