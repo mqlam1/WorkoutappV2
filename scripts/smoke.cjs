@@ -14,7 +14,7 @@ const load = (name) => {
 };
 (async()=>{
  const db=load('storage'), {demos}=load('moves'), {BUILT_IN_EXERCISES:ex}=load('exercises');
- assert.equal(demos.length,24);
+ assert.equal(demos.length,25);
  for(const d of demos)assert.ok(ex.some(e=>e.id===d.id));
  assert.deepEqual(await db.getSessions(),[]);
  await db.saveSession({id:'v2',startedAt:1,entries:[{exerciseId:'bird-dog',sets:[{reps:8}]}]});

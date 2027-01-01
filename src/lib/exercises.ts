@@ -29,6 +29,7 @@ export const BUILT_IN_EXERCISES: Exercise[] = [
   { id: "burpee-navy-seal", name: "Navy Seal Burpee", category: "bodyweight", fields: ["reps"] },
   { id: "bench-dip", name: "Bench Dip", category: "bodyweight", fields: ["reps"] },
   { id: "dip", name: "Dips", category: "bodyweight", fields: ["reps"] },
+  { id: "kettlebell-swing", name: "SwingKBFinal", category: "kettlebell", fields: ["reps"] },
 ];
 
 export const CATEGORY_LABEL: Record<Exercise["category"], string> = {

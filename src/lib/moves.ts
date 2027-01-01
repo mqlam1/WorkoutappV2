@@ -144,6 +144,12 @@ export const demos = [
     sheet: require("../../assets/moves/pull-up.jpg"),
     video: require("../../assets/moves/pull-up.mp4"),
   },
+  {
+    id: "kettlebell-swing", name: "SwingKBFinal", frames: 150, columns: 9, rows: 17, aspect: 2,
+    still: require("../../assets/moves/SwingKBFinal-still.jpg"),
+    sheet: require("../../assets/moves/SwingKBFinal.jpg"),
+    video: require("../../assets/moves/SwingKBFinal.mp4"),
+  },
 ];
 export type Demo = typeof demos[number];
 export function demoFor(id?: string) {
